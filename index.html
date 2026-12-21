@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GCT SAE — Engineered to Race</title>
+  <meta name="description" content="GCT SAE motorsport teams: BAJA, SUPRA, and KART.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="cursor"></div>
+  <div class="cursor-dot"></div>
+  <audio id="racing-music" src="assets/racing-music.mp3" loop preload="auto"></audio>
+  <div class="loader" aria-label="Loading GCT SAE">
+    <div class="loader-mark">GCT</div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="GCT SAE home">
+      <span class="brand-mark">SAE</span>
+      <span><strong>GCT</strong><small>ENGINEERED TO RACE</small></span>
+    </a>
+    <button class="sound-toggle" type="button" aria-pressed="true">
+      <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="sound-label">SOUND ON</span>
+    </button>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">MENU <i></i></button>
+  </header>
+
+  <aside class="menu" id="menu" aria-hidden="true">
+    <button class="menu-close" type="button" aria-label="Close menu">×</button>
+    <nav>
+      <a href="#baja"><span>01</span>BAJA</a>
+      <a href="#supra"><span>02</span>SUPRA</a>
+      <a href="#kart"><span>03</span>KART</a>
+      <a href="#about"><span>04</span>About GCT SAE</a>
+      <a href="#team"><span>05</span>Our Team</a>
+      <a href="#contact"><span>06</span>Contact</a>
+    </nav>
+  </aside>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <video class="hero-video" autoplay muted loop playsinline>
+        <source src="assets/supra.webm" type="video/webm">
+      </video>
+      <div class="hero-shade"></div>
+      <div class="hero-grid"></div>
+      <div class="hero-index"><span>GCT / MOTORSPORTS</span><strong>01 — 03</strong></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> BAJA · SUPRA · KART</p>
+        <h1 id="hero-title">ENGINEERED<br><em>TO RACE</em></h1>
+        <p>Three disciplines. One engineering culture. Built by students, driven by precision.</p>
+        <a class="hero-cta" href="#baja">EXPLORE THE TEAMS <span>↓</span></a>
+      </div>
+      <div class="hero-teams" aria-label="Team scenes">
+        <a class="active" href="#baja" data-team="BAJA"><span>01</span><strong>BAJA</strong></a>
+        <a href="#supra" data-team="SUPRA"><span>02</span><strong>SUPRA</strong></a>
+        <a href="#kart" data-team="KART"><span>03</span><strong>KART</strong></a>
+      </div>
+      <div class="speed-readout"><strong>000</strong><span>KM/H</span></div>
+    </section>
+
+    <section class="team-section baja" id="baja">
+      <div class="scene-media">
+        <img src="assets/baja.jpg" alt="Screwtenizers BAJA off-road vehicle">
+        <span class="scene-number">01</span>
+      </div>
+      <div class="scene-copy">
+        <p class="eyebrow">SCREWTENIZERS / BAJA</p>
+        <h2>BUILT<br><em>TO ENDURE</em></h2>
+        <p>An open-wheel, off-road engineering machine shaped for rough terrain, endurance and practical innovation.</p>
+        <a class="outline-link" href="baja/" target="_blank" rel="noopener">ENTER BAJA WEBSITE <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="team-section supra" id="supra">
+      <div class="scene-copy">
+        <p class="eyebrow">GCT RACING / SUPRA</p>
+        <h2>FORMULA<br><em>IN MOTION</em></h2>
+        <p>A Formula-style race car project focused on aerodynamics, handling, braking and complete vehicle development.</p>
+        <a class="outline-link" href="supra/" target="_blank" rel="noopener">ENTER SUPRA WEBSITE <span>↗</span></a>
+      </div>
+      <div class="scene-media">
+        <video autoplay muted loop playsinline>
+          <source src="assets/supra.webm" type="video/webm">
+        </video>
+        <span class="scene-number">02</span>
+      </div>
+    </section>
+
+    <section class="team-section kart" id="kart">
+      <div class="scene-media kart-media">
+        <img src="https://images.unsplash.com/photo-1642767049805-ea5be13ae9cc?auto=format&fit=crop&w=1800&q=88" alt="Competitive go-kart racing">
+        <span class="scene-number">03</span>
+      </div>
+      <div class="scene-copy">
+        <p class="eyebrow">ALFAKARTERS / KART</p>
+        <h2>LOW LINE.<br><em>FULL SEND.</em></h2>
+        <p>A lightweight racing platform where packaging, vehicle dynamics and fearless driver control decide the result.</p>
+        <a class="outline-link" href="kart/" target="_blank" rel="noopener">ENTER KART WEBSITE <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <p class="eyebrow">HISTORY OF SAE GCT</p>
+      <h2>FROM CAMPUS<br>TO <em>COMPETITION</em></h2>
+      <div class="about-grid">
+        <div><strong>03</strong><span>Motorsport disciplines</span></div>
+        <div><strong>2017</strong><span>BAJA and Kart milestones</span></div>
+        <div><strong>GCT</strong><span>Government College of Technology</span></div>
+      </div>
+    </section>
+
+    <section class="team" id="team">
+      <header>
+        <p class="eyebrow">THE PEOPLE BEHIND THE MACHINE</p>
+        <h2>OUR <em>TEAM</em></h2>
+      </header>
+      <div class="team-grid">
+        <article><span>01</span><strong>Design</strong><p>CAD, simulation and vehicle architecture.</p></article>
+        <article><span>02</span><strong>Fabrication</strong><p>Chassis, manufacturing and assembly.</p></article>
+        <article><span>03</span><strong>Performance</strong><p>Testing, dynamics and race operations.</p></article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <p class="eyebrow">PARTNER WITH GCT SAE</p>
+      <h2>LET'S BUILD<br><em>WHAT'S NEXT</em></h2>
+      <div class="contact-actions">
+        <a href="mailto:saegct.official@gmail.com">EMAIL THE TEAM <span>↗</span></a>
+        <a href="https://instagram.com/sae_gct" target="_blank" rel="noopener">FOLLOW @SAE_GCT <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand"><strong>GCT SAE</strong><span>Government College of Technology</span></div>
+    <nav><a href="#baja">BAJA</a><a href="#supra">SUPRA</a><a href="#kart">KART</a><a href="#team">TEAM</a></nav>
+    <a class="back-top" href="#top">BACK TO TOP ↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

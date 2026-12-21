@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAE GCT — Screwtenizers BAJA</title>
+  <meta name="description" content="Screwtenizers BAJA Team at Government College of Technology, Coimbatore — BAJA SAE overview, vehicle systems, and sponsorship.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"><span></span></div>
+  <div class="ambient-noise" aria-hidden="true"></div>
+  <div class="cursor-spotlight" id="cursor-spotlight" aria-hidden="true"></div>
+
+  <div class="race-loader" id="race-loader" role="dialog" aria-label="SAE GCT racing opening" aria-modal="true">
+    <div class="race-loader-stage" aria-hidden="true">
+      <img class="race-loader-vehicle" src="assets/achievements-2018.jpeg" alt="">
+      <div class="race-loader-grid"></div>
+      <div class="race-loader-flare"></div>
+    </div>
+
+    <div class="race-loader-top">
+      <span>GCT MOTORSPORTS</span>
+      <span>M15 / BAJA</span>
+    </div>
+
+    <div class="race-loader-title">
+      <span class="race-loader-title-main">SCREWTENIZERS</span>
+      <span class="race-loader-title-sub">OPENING THE TRACK</span>
+    </div>
+
+    <div class="race-loader-centerline" aria-hidden="true"><i></i></div>
+
+    <div class="race-telemetry" aria-label="Vehicle speed telemetry">
+      <div class="race-telemetry-head">
+        <span>LIVE</span>
+        <strong>SCREWTENIZERS M15</strong>
+      </div>
+      <div class="race-telemetry-main">
+        <strong id="race-speed">000</strong>
+        <span>KM/H</span>
+      </div>
+      <div class="race-telemetry-gauge">
+        <i id="race-gauge"></i>
+      </div>
+      <div class="race-telemetry-meta">
+        <span>RPM <b id="race-rpm">1800</b></span>
+        <span>GEAR <b id="race-gear">N</b></span>
+        <span>G <b id="race-g">0.0</b></span>
+      </div>
+    </div>
+
+    <div class="race-loader-progress">
+      <span id="race-loader-status">SYSTEM CHECK</span>
+      <div class="race-loader-track"><i id="race-loader-progress"></i></div>
+      <strong id="race-loader-count">000</strong>
+    </div>
+
+    <button type="button" class="race-loader-skip" id="race-loader-skip">SKIP</button>
+  </div>
+
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true">
+    <div class="custom-cursor-mark" id="custom-cursor-ring">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="10 5" opacity=".8"></circle>
+        <circle cx="50" cy="50" r="15" fill="currentColor"></circle>
+        <line x1="50" y1="20" x2="50" y2="80" stroke="currentColor" stroke-width="2"></line>
+        <line x1="20" y1="50" x2="80" y2="50" stroke="currentColor" stroke-width="2"></line>
+      </svg>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="wordmark" href="#top" aria-label="SAE GCT home">
+        <span class="wordmark-mark" aria-hidden="true"></span>
+        <span class="wordmark-text">SAE GCT</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-controls="primary-nav"
+        aria-expanded="false"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-label">MENU</span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#overview">Overview</a></li>
+          <li><a class="nav-link" href="#about-baja">About BAJA</a></li>
+          <li><a class="nav-link" href="#about-us">About Us</a></li>
+          <li><a class="nav-link" href="#systems">Systems</a></li>
+          <li><a class="nav-link" href="#sponsors">Sponsors</a></li>
+          <li><a class="nav-link" href="#media">Media</a></li>
+          <li><a class="nav-link nav-contact" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Cinematic Hero (Continuous Auto-Running JPG Sequence, No Pause Option) -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media-shell">
+        <div class="hero-stage is-sequence" id="hero-stage">
+          <div class="hero-vehicle-3d" id="hero-vehicle-3d">
+            <img
+              id="hero-sequence-image"
+              class="hero-sequence-image"
+              src="watermark-removed-Exploded_view_of_off-road_buggy_ad971134_2K_upscaled-jpg-frames/ezgif-frame-001.jpg"
+              alt="Animated exploded-view sequence of the Screwtenizers BAJA vehicle"
+              width="1920"
+              height="1080"
+            >
+            <span class="dust dust-one" aria-hidden="true"></span>
+            <span class="dust dust-two" aria-hidden="true"></span>
+            <span class="dust dust-three" aria-hidden="true"></span>
+          </div>
+
+          <div class="hero-vignette" aria-hidden="true"></div>
+          <div class="hero-grid-overlay" aria-hidden="true"></div>
+          <div class="hero-speed-lines" aria-hidden="true"></div>
+          <div class="hero-light-sweep" aria-hidden="true"></div>
+        </div>
+
+        <div class="container hero-content hero-content-clean">
+          <div class="hero-copy">
+            <p class="mono-label hero-kicker">
+              <span class="accent-dot" aria-hidden="true"></span>
+              SCREWTENIZERS · GCT MOTORSPORTS
+            </p>
+            <h1 id="hero-title" class="hero-title">
+              <span class="hero-title-brand">SAE GCT</span>
+              <span class="hero-title-sep" aria-hidden="true">/</span>
+              <span class="hero-title-sub">BAJA</span>
+            </h1>
+            <p class="hero-lead">
+              Built to endure. Engineered to accelerate. Explore the real Screwtenizers BAJA machine behind GCT Motorsports.
+            </p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="#systems">
+                <span>Explore systems</span>
+                <span class="btn-arrow" aria-hidden="true">-&gt;</span>
+              </a>
+              <a class="btn-secondary" href="#about-us">About Us</a>
+              <a class="btn-secondary" href="#sponsors">Sponsors</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="kinetic-strip" aria-label="Team highlights">
+      <div class="kinetic-track">
+        <span>305 CC VANGUARD</span><i></i><span>ALL-TERRAIN</span><i></i><span>GCT MOTORSPORTS</span><i></i><span>SCREWTENIZERS M15</span><i></i>
+        <span>305 CC VANGUARD</span><i></i><span>ALL-TERRAIN</span><i></i><span>GCT MOTORSPORTS</span><i></i><span>SCREWTENIZERS M15</span><i></i>
+      </div>
+    </div>
+
+    <!-- 2. Concise BAJA Overview -->
+    <section class="section overview-section" id="overview" aria-labelledby="overview-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="mono-label section-index">01 / OVERVIEW</p>
+          <h2 id="overview-heading" class="section-title">BAJA configuration</h2>
+        </div>
+
+        <div class="overview-grid">
+          <div class="overview-visual frame-card">
+            <img
+              src="assets/achievements-2018.jpeg"
+              alt="Real Screwtenizers BAJA vehicle with M15 number plate"
+              width="1200"
+              height="800"
+              loading="lazy"
+            >
+            <div class="frame-caption">
+              <span class="mono-label">REAL VEHICLE / FRONT 3/4</span>
+              <span class="mono-label">SCREWTENIZERS M15</span>
+            </div>
+          </div>
+
+          <div class="overview-body">
+            <p class="overview-summary">
+              The SAE GCT BAJA pairs compact proportions with an open tubular roll cage, a central bucket seat with harness, exposed suspension arms and shocks, and four knobby tires.
+            </p>
+
+            <dl class="trait-list">
+              <div class="trait-item">
+                <dt class="mono-label">CHASSIS</dt>
+                <dd>Open tubular roll cage framing the cockpit and engine bay</dd>
+              </div>
+              <div class="trait-item">
+                <dt class="mono-label">COCKPIT</dt>
+                <dd>Central bucket seat with harness and compact steering layout</dd>
+              </div>
+              <div class="trait-item">
+                <dt class="mono-label">RUNNING GEAR</dt>
+                <dd>Four knobby tires mounted to exposed suspension assemblies</dd>
+              </div>
+              <div class="trait-item">
+                <dt class="mono-label">PACKAGING</dt>
+                <dd>Compact footprint with rear-mounted engine and mid-chassis CVT</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. About BAJA -->
+    <section class="section about-baja-section" id="about-baja" aria-labelledby="about-baja-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="mono-label section-index">02 / ABOUT BAJA</p>
+          <h2 id="about-baja-heading" class="section-title">BAJA Design series &amp; BAJA SAE</h2>
+        </div>
+
+        <div class="about-baja-grid">
+          <div class="about-baja-copy">
+            <p>
+              BAJA Design series is an intercollegiate design competition held across India and in other countries like the United States, Brazil South Korea, and South Africa. In India, Baja is an initiative by SAEINDIA with Mahindra as Title Sponsor held in Pithampur, Madhya Pradesh, and Ropar, Punjab.
+            </p>
+            <p>
+              The BAJA SAE Intends the students to design, fabricate and validate a single-seater four-wheeled off-road vehicle to take part in a series of events spread over the course of 3 days that test the vehicle for sound engineering practices that have gone into it. The agility of the vehicle in terms of grade-ability, speed, acceleration, and maneuverability characteristics, and finally its ability to endure the back-breaking durability test. It's an engineering design challenge event where more than 400 teams from all over India showcase their designing, manufacturing, and marketing skills.
+            </p>
+            <p>
+              SAE International organizes Baja events in the United States uniting students from various Universities across the globe. The event takes place in three locations Rochester, California, and Tennessee. Every year around ten teams from India make it to the BAJA SAE International.
+            </p>
+          </div>
+
+          <aside class="about-baja-facts" aria-label="BAJA competition summary">
+            <div class="panel-top">
+              <h3 class="panel-title">Competition profile</h3>
+              <span class="mono-label">BAJA SAE</span>
+            </div>
+
+            <dl class="trait-list">
+              <div class="trait-item">
+                <dt class="mono-label">INDIA SERIES</dt>
+                <dd>SAEINDIA initiative with Mahindra as Title Sponsor</dd>
+              </div>
+              <div class="trait-item">
+                <dt class="mono-label">INDIA VENUES</dt>
+                <dd>Pithampur, Madhya Pradesh &amp; Ropar, Punjab</dd>
+              </div>
+              <div class="trait-item">
+                <dt class="mono-label">US VENUES</dt>
+                <dd>Rochester, California, and Tennessee (SAE International)</dd>
+              </div>
+              <div class="trait-item">
+                <dt class="mono-label">EVENT FORMAT</dt>
+                <dd>3-day validation of grade-ability, speed, acceleration, maneuverability, and durability</dd>
+              </div>
+              <div class="trait-item">
+                <dt class="mono-label">PARTICIPATION</dt>
+                <dd>More than 400 teams across India; around ten Indian teams qualify for BAJA SAE International each year</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. About Us & Teams Competing -->
+    <section class="section about-us-section" id="about-us" aria-labelledby="about-us-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="mono-label section-index">03 / ABOUT US</p>
+          <h2 id="about-us-heading" class="section-title">Screwtenizers BAJA Team · GCT Coimbatore</h2>
+        </div>
+
+        <div class="about-us-grid">
+          <div class="about-baja-copy">
+            <p>
+              Screwtenizers BAJA Team is based at Government College of Technology, Coimbatore, one of the oldest and premier engineering institutes of the country having a large contribution to the engineering society with a wide Alumni network. The team comprises 30 young, optimistic, and hard-working students from various engineering streams working towards one common goal.
+            </p>
+            <p>
+              The team is split up into six groups each for Chassis, Transmission, Suspension, Brakes, Steering, and Electrical. Every subsystem works in a coordinative manner with each other to design and fabricate the most durable and dynamically endurable buggy.
+            </p>
+            <p>
+              The history of GCT's Baja Team goes back to 2012, which was the very first designed vehicle of the college. The team came up with a new name 'Screwtenizers' in 2017 after a long gap of 5 years. The season 2017-18 was a very successful one as we grabbed the overall championship in our very first year of participation. We participated in SAE Baja international event in 2020. We were among the top 10 teams in the static events. But unfortunately, due to the pandemic the dynamics event was cancelled. Now we are planning to upgrade our vehicle to all-wheel drive. The designing and validation phase is successfully completed this year.
+            </p>
+          </div>
+
+          <aside class="about-us-aside">
+            <div class="about-baja-facts">
+              <div class="panel-top">
+                <h3 class="panel-title">Team profile</h3>
+                <span class="mono-label">GCT MOTORSPORTS</span>
+              </div>
+
+              <dl class="trait-list">
+                <div class="trait-item">
+                  <dt class="mono-label">TEAM</dt>
+                  <dd>Screwtenizers BAJA Team</dd>
+                </div>
+                <div class="trait-item">
+                  <dt class="mono-label">INSTITUTE</dt>
+                  <dd>Government College of Technology, Coimbatore</dd>
+                </div>
+                <div class="trait-item">
+                  <dt class="mono-label">STRENGTH</dt>
+                  <dd>30 students across 6 subsystem groups: Chassis, Transmission, Suspension, Brakes, Steering, and Electrical</dd>
+                </div>
+                <div class="trait-item">
+                  <dt class="mono-label">TIMELINE</dt>
+                  <dd>2012 first college vehicle · 2017 renamed Screwtenizers · 2017-18 overall championship · 2020 SAE Baja International top 10 in static events</dd>
+                </div>
+                <div class="trait-item">
+                  <dt class="mono-label">UPGRADE</dt>
+                  <dd>All-wheel drive upgrade (designing and validation phase completed)</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="competing-panel" id="teams-competing" aria-labelledby="teams-competing-heading">
+              <div class="panel-top">
+                <h3 id="teams-competing-heading" class="panel-title">Teams competing</h3>
+                <span class="mono-label">ALL-TERRAIN CHALLENGE</span>
+              </div>
+              <p>
+                A vast range of Engineering students from all colleges across the country compete with each other, discovering and facing new challenges.
+              </p>
+              <p>
+                These teams comprise young curious engineers and automobile enthusiasts who work together throughout the year, designing and manufacturing all-terrain vehicle.
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="achievements-panel" aria-labelledby="achievements-heading">
+          <div class="panel-top">
+            <h3 id="achievements-heading" class="panel-title">Team achievements</h3>
+            <span class="mono-label">2018–2026</span>
+          </div>
+
+          <div class="achievements-table" role="table" aria-label="Screwtenizers BAJA team achievements">
+            <div class="achievement-row achievement-header" role="row">
+              <span role="columnheader">Year</span>
+              <span role="columnheader">Achievement</span>
+            </div>
+            <div class="achievement-row" role="row">
+              <span class="achievement-year mono-label" role="cell">2018</span>
+              <span role="cell"><strong>Overall 1st</strong>, Maneuverability 1st, Endurance 2nd, Design Evaluation 2nd, Sales Presentation 2nd, Cost Evaluation 2nd, Sledge Pull 3rd</span>
+            </div>
+            <div class="achievement-row" role="row">
+              <span class="achievement-year mono-label" role="cell">2019</span>
+              <span role="cell">Awards in multiple BAJA SAE India events</span>
+            </div>
+            <div class="achievement-row" role="row">
+              <span class="achievement-year mono-label" role="cell">2020</span>
+              <span role="cell">Notable rankings at BAJA SAE India and International Arizona</span>
+            </div>
+            <div class="achievement-row" role="row">
+              <span class="achievement-year mono-label" role="cell">2021</span>
+              <span role="cell">Notable rankings at BAJA SAE International Arizona</span>
+            </div>
+            <div class="achievement-row" role="row">
+              <span class="achievement-year mono-label" role="cell">2022</span>
+              <span role="cell">Organized an EV workshop with Morris Garages</span>
+            </div>
+            <div class="achievement-row" role="row">
+              <span class="achievement-year mono-label" role="cell">2023</span>
+              <span role="cell">Participated in ATVC, Talegaon, Pune</span>
+            </div>
+            <div class="achievement-row" role="row">
+              <span class="achievement-year mono-label" role="cell">2026</span>
+              <span role="cell"><strong>Acceleration 2nd</strong> at SAE Southern Section</span>
+            </div>
+          </div>
+
+          <div class="achievement-gallery" aria-label="Screwtenizers BAJA vehicle photos">
+            <figure class="achievement-photo frame-card">
+              <img src="assets/achievements-2018.jpeg" alt="Screwtenizers M15 BAJA vehicle in front of the team" width="1200" loading="lazy">
+              <figcaption class="frame-caption"><span class="mono-label">M15 / Team vehicle</span><span class="mono-label">01</span></figcaption>
+            </figure>
+
+            <figure class="achievement-photo frame-card">
+              <img src="assets/baja-buggy.png" alt="Screwtenizers BAJA buggy from a close side view" width="1200" loading="lazy">
+              <figcaption class="frame-caption"><span class="mono-label">Competition buggy</span><span class="mono-label">02</span></figcaption>
+            </figure>
+
+            <figure class="achievement-photo frame-card">
+              <img src="assets/terrain-vehicle.png" alt="Screwtenizers BAJA vehicle prepared for the track" width="1200" loading="lazy">
+              <figcaption class="frame-caption"><span class="mono-label">Track preparation</span><span class="mono-label">03</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Technical Systems -->
+    <section class="section systems-section" id="systems" aria-labelledby="systems-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="mono-label section-index">04 / TECHNICAL SYSTEMS</p>
+          <h2 id="systems-heading" class="section-title">Powertrain sequence &amp; subsystems</h2>
+        </div>
+
+        <!-- Confirmed Powertrain Sequence -->
+        <div class="powertrain-panel" aria-labelledby="powertrain-heading">
+          <div class="panel-top">
+            <h3 id="powertrain-heading" class="panel-title">Powertrain sequence</h3>
+            <span class="mono-label">CONFIRMED DRIVELINE FLOW</span>
+          </div>
+
+          <ol class="powertrain-flow">
+            <li class="flow-step">
+              <span class="mono-label flow-num">01</span>
+              <span class="flow-name">305 cc Briggs &amp; Stratton Vanguard 19-series engine</span>
+            </li>
+            <li class="flow-arrow" aria-hidden="true">-&gt;</li>
+            <li class="flow-step">
+              <span class="mono-label flow-num">02</span>
+              <span class="flow-name">CVT</span>
+            </li>
+            <li class="flow-arrow" aria-hidden="true">-&gt;</li>
+            <li class="flow-step">
+              <span class="mono-label flow-num">03</span>
+              <span class="flow-name">Drive shaft</span>
+            </li>
+            <li class="flow-arrow" aria-hidden="true">-&gt;</li>
+            <li class="flow-step">
+              <span class="mono-label flow-num">04</span>
+              <span class="flow-name">Differential</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Complete 9-System Index -->
+        <div class="systems-grid-wrap" aria-labelledby="all-systems-heading">
+          <div class="panel-top">
+            <h3 id="all-systems-heading" class="panel-title">Confirmed vehicle systems</h3>
+            <span class="mono-label">9 SYSTEMS</span>
+          </div>
+
+          <div class="systems-grid">
+            <article class="system-card" data-system="engine" tabindex="0">
+              <div class="system-card-head">
+                <span class="mono-label system-id">SYS-01 / POWERTRAIN</span>
+              </div>
+              <h4 class="system-name">305 cc Briggs &amp; Stratton Vanguard 19-series engine</h4>
+              <p class="system-meta">Rear-mounted prime mover feeding the drivetrain sequence.</p>
+            </article>
+
+            <article class="system-card" data-system="cvt" tabindex="0">
+              <div class="system-card-head">
+                <span class="mono-label system-id">SYS-02 / POWERTRAIN</span>
+              </div>
+              <h4 class="system-name">CVT</h4>
+              <p class="system-meta">Continuously variable transmission coupled directly downstream of the engine.</p>
+            </article>
+
+            <article class="system-card" data-system="drive-shaft" tabindex="0">
+              <div class="system-card-head">
+                <span class="mono-label system-id">SYS-03 / POWERTRAIN</span>
+              </div>
+              <h4 class="system-name">Drive shaft</h4>
+              <p class="system-meta">Longitudinal shaft routing output from the CVT to the differential.</p>
+            </article>
+
+            <article class="system-card" data-system="differential" tabindex="0">
+              <div class="system-card-head">
+                <span class="mono-label system-id">SYS-04 / POWERTRAIN</span>
+              </div>
+              <h4 class="system-name">Differential</h4>
+              <p class="system-meta">Final driveline stage distributing torque to the driven wheels.</p>
+            </article>
+
+            <article class="system-card" data-system="roll-cage" tabindex="0">
+              <div class="system-card-head">
+                <span class="mono-label system-id">SYS-05 / CHASSIS</span>
+              </div>
+              <h4 class="system-name">Roll cage</h4>
+              <p class="system-meta">Open tubular steel structure surrounding the central cockpit.</p>
+            </article>
+
+            <article class="system-card" data-system="custom-shocks" tabindex="0">
+              <div class="system-card-head">
+                <span class="mono-label system-id">SYS-06 / SUSPENSION</span>
+              </div>
+              <h4 class="system-name">Custom shocks</h4>
+              <p class="system-meta">Exposed coilover shock assemblies visible at the front and rear corners.</p>
+            </article>
+
+            <article class="system-card" data-system="steering" tabindex="0">
+              <div class="system-card-head">
+                <span class="mono-label system-id">SYS-07 / STEERING</span>
+              </div>
+              <h4 class="system-name">Rack-and-pinion steering</h4>
+              <p class="system-meta">Mechanical steering system linking the cockpit steering wheel to the front uprights.</p>
+            </article>
+
+            <article class="system-card" data-system="disc-brakes" tabindex="0">
+              <div class="system-card-head">
+                <span class="mono-label system-id">SYS-08 / BRAKING</span>
+              </div>
+              <h4 class="system-name">Four-wheel disc brakes with custom rotors</h4>
+              <p class="system-meta">Disc rotor and caliper assemblies fitted across all four wheel hubs.</p>
+            </article>
+
+            <article class="system-card" data-system="electrical" tabindex="0">
+              <div class="system-card-head">
+                <span class="mono-label system-id">SYS-09 / ELECTRONICS</span>
+              </div>
+              <h4 class="system-name">Electrical/data system</h4>
+              <p class="system-meta">Onboard wiring harness and data/control electronics mounted within the chassis.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Sponsors -->
+    <section class="section sponsors-section" id="sponsors" aria-labelledby="sponsors-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="mono-label section-index">05 / SPONSORS</p>
+          <h2 id="sponsors-heading" class="section-title">Sponsors &amp; partnership</h2>
+        </div>
+
+        <div class="sponsor-intro">
+          <p>
+            It takes a lot of energy and resources to host the BAJA event and to showcase all of the beauty and adventure the event has to offer. Companies, varying from small-scale to major companies manufacturing consumer products, already support us and the other teams competing with us. These institutions have an inherent interest in BAJA and are investing in the teams, for the development of skilled engineers in the future.
+          </p>
+        </div>
+
+        <figure class="sponsor-vehicle-banner frame-card">
+          <img
+            src="assets/terrain-vehicle.png"
+            alt="Screwtenizers BAJA vehicle racing across off-road terrain"
+            width="1200"
+            height="800"
+            loading="lazy"
+          >
+          <figcaption class="frame-caption">
+            <span class="mono-label">SCREWTENIZERS / GCT COIMBATORE</span>
+            <span class="mono-label">BAJA OFF-ROAD VEHICLE</span>
+          </figcaption>
+        </figure>
+
+        <div class="sponsor-columns">
+          <div class="sponsor-panel">
+            <div class="panel-top">
+              <h3 class="panel-title">Ways to invest</h3>
+              <span class="mono-label">SUPPORT CATEGORIES</span>
+            </div>
+
+            <ul class="invest-grid">
+              <li class="invest-tile">
+                <span class="mono-label invest-index">01</span>
+                <span class="invest-label">Monetary</span>
+              </li>
+              <li class="invest-tile">
+                <span class="mono-label invest-index">02</span>
+                <span class="invest-label">Material</span>
+              </li>
+              <li class="invest-tile">
+                <span class="mono-label invest-index">03</span>
+                <span class="invest-label">Products</span>
+              </li>
+              <li class="invest-tile">
+                <span class="mono-label invest-index">04</span>
+                <span class="invest-label">Travel</span>
+              </li>
+              <li class="invest-tile">
+                <span class="mono-label invest-index">05</span>
+                <span class="invest-label">Technical support</span>
+              </li>
+              <li class="invest-tile">
+                <span class="mono-label invest-index">06</span>
+                <span class="invest-label">Machining</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="sponsor-panel">
+            <div class="panel-top">
+              <h3 class="panel-title">Profits of investing</h3>
+              <span class="mono-label">SPONSOR BENEFITS</span>
+            </div>
+
+            <ul class="benefits-list">
+              <li>Name featured on social media</li>
+              <li>Logo featured on car</li>
+              <li>Logo featured on t-shirts</li>
+              <li>Recognition in college campus</li>
+              <li>Listed as sponsor</li>
+              <li>Special edition picture portfolio will be presented at end of season</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Media & Exploded Sequence -->
+    <section class="section media-section" id="media" aria-labelledby="media-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="mono-label section-index">06 / MEDIA</p>
+          <h2 id="media-heading" class="section-title">Team &amp; vehicle gallery</h2>
+        </div>
+
+        <div class="stills-grid">
+          <figure class="still-card frame-card">
+            <img
+              src="assets/achievements-2018.jpeg"
+              alt="Screwtenizers M15 BAJA vehicle"
+              width="1200"
+              height="800"
+              loading="lazy"
+            >
+            <figcaption class="frame-caption">
+              <span class="mono-label">STILL 01 / FRONT-LEFT 3/4</span>
+              <span class="mono-label">ASSEMBLED</span>
+            </figcaption>
+          </figure>
+
+          <figure class="still-card frame-card">
+            <img
+              src="assets/baja-buggy.png"
+              alt="Screwtenizers BAJA buggy at the event"
+              width="1200"
+              height="800"
+              loading="lazy"
+            >
+            <figcaption class="frame-caption">
+              <span class="mono-label">STILL 02 / FRONT-RIGHT 3/4</span>
+              <span class="mono-label">POWERTRAIN SIDE</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Contact -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="mono-label section-index">07 / CONTACT</p>
+          <h2 id="contact-heading" class="section-title">How to reach us</h2>
+        </div>
+
+        <div class="contact-grid">
+          <article class="contact-card faculty-card">
+            <p class="mono-label">Faculty advisors</p>
+            <div class="contact-person">
+              <h3>Dr. S. Periyasamy</h3>
+              <span>Faculty Advisor</span>
+              <a href="tel:+918754030606">87540 30606</a>
+            </div>
+            <div class="contact-person">
+              <h3>Dr. A. Sasikumar</h3>
+              <span>Faculty Advisor</span>
+              <a href="tel:+919486575333">94865 75333</a>
+            </div>
+          </article>
+
+          <article class="contact-card team-card">
+            <p class="mono-label">Team leads</p>
+            <div class="contact-person">
+              <h3>Che Guevara</h3>
+              <span>Captain</span>
+              <a href="tel:+919092210525">90922 10525</a>
+            </div>
+            <div class="contact-person">
+              <h3>Arunubaskar</h3>
+              <span>Manager</span>
+              <a href="tel:+919363533716">93635 33716</a>
+            </div>
+          </article>
+
+          <article class="contact-card social-card">
+            <p class="mono-label">Digital channels</p>
+            <a class="contact-link instagram-link" href="https://www.instagram.com/screwtenizers_gctbaja/" target="_blank" rel="noopener noreferrer">
+              <span>Instagram</span>
+              <strong>@screwtenizers_gctbaja</strong>
+            </a>
+            <a class="contact-link instagram-link" href="https://www.instagram.com/sae_gct/" target="_blank" rel="noopener noreferrer">
+              <span>Instagram</span>
+              <strong>@sae_gct</strong>
+            </a>
+            <a class="contact-link" href="mailto:screwtenizers@gmail.com">
+              <span>Email</span>
+              <strong>screwtenizers@gmail.com</strong>
+            </a>
+            <a class="contact-link" href="mailto:saegct.official@gmail.com">
+              <span>Email</span>
+              <strong>saegct.official@gmail.com</strong>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="wordmark-text">SAE GCT</span>
+        <span class="mono-label footer-sub">SCREWTENIZERS · BAJA</span>
+      </div>
+
+      <nav aria-label="Footer">
+        <ul class="footer-nav">
+          <li><a class="nav-link" href="#overview">Overview</a></li>
+          <li><a class="nav-link" href="#about-baja">About BAJA</a></li>
+          <li><a class="nav-link" href="#about-us">About Us</a></li>
+          <li><a class="nav-link" href="#systems">Systems</a></li>
+          <li><a class="nav-link" href="#sponsors">Sponsors</a></li>
+          <li><a class="nav-link" href="#media">Media</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+          <li><a class="nav-link" href="#top">Back to top</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

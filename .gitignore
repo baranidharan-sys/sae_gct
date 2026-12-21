@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+*.log
+.venv/
+venv/
+Include/
+Lib/
+Scripts/
+pyvenv.cfg
+node_modules/
+dist/
