@@ -20,6 +20,8 @@ menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => 
 const soundButton = document.querySelector('.sound-toggle')
 const heroVideo = document.querySelector('.hero-video')
 const racingMusic = document.querySelector('#racing-music')
+heroVideo.addEventListener('loadeddata', () => heroVideo.classList.add('loaded'))
+heroVideo.play().catch(() => {})
 racingMusic.volume = 0.38
 
 soundButton.classList.add('off')
