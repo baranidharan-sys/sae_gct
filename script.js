@@ -77,8 +77,8 @@ function updateSpeed() {
   speedReadout.classList.toggle('speed-redline', displayedSpeed > 155)
 
   if (!racingMusic.paused && soundButton.getAttribute('aria-pressed') === 'true') {
-    racingMusic.volume = Math.min(0.72, 0.38 + displayedSpeed * 0.0015)
-    racingMusic.playbackRate = Math.min(1.12, 1 + displayedSpeed * 0.00045)
+    racingMusic.volume = 0.38
+    racingMusic.playbackRate = 1
   }
 
   lastY = window.scrollY
