@@ -5,7 +5,7 @@ const FRAME_INTERVAL_MS = 120;
 
 function frameUrl(index) {
   const padded = String(index).padStart(3, "0");
-  return `${FRAME_DIR}/ezgif-frame-${padded}.jpg`;
+  return `${FRAME_DIR}/ezgif-frame-${padded}.jpg?v=2`;
 }
 
 function preloadFrames() {
