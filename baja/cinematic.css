@@ -1,5 +1,5 @@
 :root{--accent:#ff6b2b;--accent-soft:rgba(255,107,43,.13);--accent-border:rgba(255,107,43,.55);--bg-0:#0b0c0e;--bg-1:#111317;--text-primary:#f5f4f1;--text-secondary:#b1b2b5}
-.race-loader,.custom-cursor,.cursor-spotlight,.ambient-noise{display:none!important}
+.race-loader,.cursor-spotlight,.ambient-noise{display:none!important}
 html:not(.has-custom-cursor),body{cursor:auto}
 .site-header{position:fixed;top:18px;left:3%;width:94%;height:58px;z-index:50;border:1px solid #ffffff29;border-radius:40px;background:rgba(15,16,18,.78);backdrop-filter:blur(20px);transition:background .25s,box-shadow .25s}
 .site-header .header-inner{height:100%;width:100%;max-width:none;padding:0 22px;display:flex;align-items:center;justify-content:space-between}
@@ -136,6 +136,117 @@ html:not(.has-custom-cursor),body{cursor:auto}
 .compact-details[open] summary{margin-bottom:12px}
 .compact-details .trait-list{margin:0}
 .compact-details summary:hover{color:var(--accent)}
+
+@media (hover: hover) and (pointer: fine) {
+  .custom-cursor {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    mix-blend-mode: normal;
+    transform: none;
+    will-change: transform;
+    transition: opacity 180ms ease;
+  }
+
+  .custom-cursor.is-active {
+    display: block;
+    opacity: 1;
+  }
+
+  .custom-cursor.is-hidden,
+  .custom-cursor.is-text {
+    opacity: 0;
+  }
+
+  .custom-cursor-ring,
+  .custom-cursor-dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform;
+    transform: translate(-50%, -50%);
+  }
+
+  .custom-cursor-ring {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(245, 244, 241, .58);
+    background: rgba(245, 244, 241, .025);
+    transition: width 220ms cubic-bezier(.2,.75,.2,1), height 220ms cubic-bezier(.2,.75,.2,1), border-color 220ms ease, background 220ms ease;
+  }
+
+  .custom-cursor-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    transition: opacity 180ms ease;
+  }
+
+  .custom-cursor.is-interactive .custom-cursor-ring {
+    width: 46px;
+    height: 46px;
+    border-color: var(--accent);
+  }
+
+  .custom-cursor.is-interactive .custom-cursor-dot {
+    opacity: 0;
+  }
+
+  .custom-cursor.is-image .custom-cursor-ring {
+    width: 58px;
+    height: 58px;
+    background: rgba(255, 107, 43, .08);
+  }
+
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"],
+  html.has-custom-cursor .system-card,
+  html.has-custom-cursor input[type="range"],
+  html.has-custom-cursor label {
+    cursor: none;
+  }
+
+  html.has-custom-cursor input:not([type="range"]),
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor select,
+  html.has-custom-cursor [contenteditable="true"] {
+    cursor: text;
+  }
+}
+
+.cinematic-button,
+.cinematic-text-link,
+.nav-link,
+.journey-controls button,
+.lightbox button,
+.still-card img,
+.frame-card img {
+  transition-timing-function: cubic-bezier(.2,.75,.2,1);
+}
+
+.cinematic-text-link:hover,
+.nav-link:hover {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-cursor-ring,
+  .custom-cursor-dot {
+    transition-duration: .01ms !important;
+  }
+}
 
 
 /* Scroll-linked racing journey */

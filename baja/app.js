@@ -735,12 +735,12 @@ function initCustomCursor() {
   const cursorEl = document.getElementById("custom-cursor");
   const ringEl = document.getElementById("custom-cursor-ring");
   const dotEl = document.getElementById("custom-cursor-dot");
-  if (!cursorEl || !ringEl) return;
+  if (!cursorEl || !ringEl || !dotEl) return;
 
   const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  const INTERACTIVE_SELECTOR = 'a, button, [role="button"], .system-card, input[type="range"], label';
+  const INTERACTIVE_SELECTOR = 'a, button, [role="button"], .system-card, input[type="range"], label, img, .journey-track article';
   const TEXT_SELECTOR = 'input:not([type="range"]), textarea, select, [contenteditable="true"]';
 
   let enabled = false;
@@ -755,7 +755,7 @@ function initCustomCursor() {
     enabled = false;
     initializedPos = false;
     document.documentElement.classList.remove("has-custom-cursor");
-    cursorEl.classList.remove("is-active", "is-hidden", "is-interactive", "is-text");
+    cursorEl.classList.remove("is-active", "is-hidden", "is-interactive", "is-image", "is-text");
     if (rafId !== null) {
       window.cancelAnimationFrame(rafId);
       rafId = null;
@@ -766,30 +766,20 @@ function initCustomCursor() {
     rafId = null;
     if (!enabled) return;
 
-    cursorEl.style.transform = `translate3d(${targetX - 20}px, ${targetY - 20}px, 0)`;
-
-    if (dotEl) dotEl.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+    cursorEl.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
 
     if (reducedMotionQuery.matches) {
       ringX = targetX;
       ringY = targetY;
-      ringEl.style.transform = `rotate(64deg)`;
-      return;
+    } else {
+      ringX += (targetX - ringX) * 0.22;
+      ringY += (targetY - ringY) * 0.22;
     }
 
-    const dx = targetX - ringX;
-    const dy = targetY - ringY;
-    if (Math.abs(dx) < 0.25 && Math.abs(dy) < 0.25) {
-      ringX = targetX;
-      ringY = targetY;
-      ringEl.style.transform = `rotate(64deg)`;
-      return;
+    ringEl.style.transform = `translate3d(${ringX - targetX}px, ${ringY - targetY}px, 0) translate(-50%, -50%)`;
+    if (Math.abs(targetX - ringX) > 0.25 || Math.abs(targetY - ringY) > 0.25) {
+      rafId = window.requestAnimationFrame(renderFrame);
     }
-
-    ringX += dx * 0.28;
-    ringY += dy * 0.28;
-    ringEl.style.transform = `rotate(${64 + ringX * 0.018}deg)`;
-    rafId = window.requestAnimationFrame(renderFrame);
   };
 
   const scheduleRender = () => {
@@ -800,13 +790,15 @@ function initCustomCursor() {
 
   const updateContextState = (target) => {
     if (!(target instanceof Element)) {
-      cursorEl.classList.remove("is-interactive", "is-text");
+      cursorEl.classList.remove("is-interactive", "is-image", "is-text");
       return;
     }
     const isText = Boolean(target.closest(TEXT_SELECTOR));
-    const isInteractive = !isText && Boolean(target.closest(INTERACTIVE_SELECTOR));
+    const hoverTarget = target.closest(INTERACTIVE_SELECTOR);
+    const isInteractive = !isText && Boolean(hoverTarget);
     cursorEl.classList.toggle("is-text", isText);
     cursorEl.classList.toggle("is-interactive", isInteractive);
+    cursorEl.classList.toggle("is-image", Boolean(hoverTarget?.matches("img, .journey-track article")));
   };
 
   document.addEventListener("pointermove", (event) => {
@@ -817,6 +809,12 @@ function initCustomCursor() {
 
     targetX = event.clientX;
     targetY = event.clientY;
+    const target = event.target instanceof Element ? event.target.closest(INTERACTIVE_SELECTOR) : null;
+    if (target) {
+      const bounds = target.getBoundingClientRect();
+      targetX += Math.max(-8, Math.min(8, (bounds.left + bounds.width / 2 - event.clientX) * 0.12));
+      targetY += Math.max(-8, Math.min(8, (bounds.top + bounds.height / 2 - event.clientY) * 0.12));
+    }
 
     if (!enabled) {
       enabled = true;
@@ -858,4 +856,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initNavigation();
   initAnatomySync();
   initSequenceInspector();
+  initCustomCursor();
 });

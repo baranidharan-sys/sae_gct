@@ -1,0 +1,142 @@
+.hero-year {
+  letter-spacing: normal;
+}
+
+h2 {
+  opacity: 1;
+  clip-path: inset(0);
+  transform: none;
+}
+
+.section-grid {
+  min-height: min(72svh, 680px);
+}
+
+.mission div {
+  min-height: 0;
+  padding: clamp(28px, 4vw, 64px);
+}
+
+.mission h2 {
+  margin: 30px 0 20px;
+  font-size: clamp(4rem, 8vw, 9rem);
+  line-height: .84;
+}
+
+.partners {
+  min-height: 0;
+  padding: 64px 3.5vw;
+}
+
+.partners h2 {
+  margin: 22px 0 16px;
+  font-size: clamp(5rem, 8vw, 9rem);
+  line-height: .82;
+}
+
+.partner-orbit {
+  height: 380px;
+}
+
+.sponsorship {
+  padding: 64px 3.5vw;
+}
+
+.sponsor-head h2 {
+  margin: 24px 0 40px;
+  font-size: clamp(5rem, 8vw, 9rem);
+  line-height: .82;
+}
+
+.benefits > div {
+  padding: 32px 4vw 32px 0;
+}
+
+.brochure {
+  min-height: 420px;
+  margin-top: 36px;
+}
+
+@media (max-width: 900px) {
+  .section-grid {
+    min-height: 0;
+  }
+
+  .about-image {
+    height: clamp(260px, 60vw, 360px);
+  }
+
+  .about-copy {
+    padding: 40px 22px;
+  }
+
+  .about-copy h2 {
+    margin: 24px 0;
+    font-size: clamp(3.5rem, 12vw, 5.5rem);
+    line-height: .86;
+  }
+
+  .mission div {
+    padding: 32px 22px;
+  }
+
+  .mission h2 {
+    margin: 28px 0 16px;
+    font-size: clamp(3.6rem, 14vw, 5.5rem);
+  }
+
+  .mission p {
+    font-size: 1rem;
+  }
+
+  .partners {
+    padding: 44px 22px;
+  }
+
+  .partners h2 {
+    margin: 18px 0 14px;
+    font-size: clamp(4rem, 15vw, 6rem);
+  }
+
+  .partner-orbit {
+    height: 320px;
+  }
+
+  .partner-kart {
+    width: min(72vw, 420px);
+  }
+
+  .sponsorship {
+    padding: 44px 22px;
+  }
+
+  .sponsor-head h2 {
+    margin: 20px 0 30px;
+    font-size: clamp(4rem, 15vw, 6rem);
+  }
+
+  .benefits {
+    grid-template-columns: 1fr;
+  }
+
+  .benefits > div {
+    padding: 24px 0;
+  }
+
+  .benefits > div + div {
+    border-top: 1px solid #ffffff33;
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .brochure {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    margin-top: 28px;
+  }
+
+  .brochure-cover,
+  .brochure > div:last-child {
+    padding: 28px;
+  }
+}
