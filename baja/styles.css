@@ -225,7 +225,7 @@ a {
   background: var(--bg-0);
 }
 
-.hero-sequence-image {
+.hero-image {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1261,7 +1261,7 @@ a {
   will-change: transform;
 }
 
-.hero-stage.is-sequence {
+.hero-stage {
   --hero-scale: 1.01;
 }
 
@@ -1306,7 +1306,7 @@ a {
 }
 
 /* Cinematic vehicle scene */
-.hero-stage.is-sequence {
+.hero-stage {
   perspective: 1400px;
   background:
     radial-gradient(circle at 72% 48%, rgba(242, 100, 25, 0.12), transparent 24%),
@@ -1335,11 +1335,10 @@ a {
   pointer-events: none;
 }
 
-.hero-sequence-image {
+.hero-image {
   object-position: center 44%;
   transform: scale(1.06);
   filter: contrast(1.12) saturate(1.08);
-  animation: hero-breathe 12s ease-in-out infinite alternate;
 }
 
 .hero-vignette {
@@ -1380,7 +1379,7 @@ a {
   color: var(--accent);
 }
 
-.hero-sequence-image,
+.hero-image,
 .overview-visual img,
 .sponsor-vehicle-banner img,
 .achievement-photo img {
@@ -1495,11 +1494,6 @@ a {
 
 .contact-link:hover strong { color: var(--accent); }
 
-@keyframes hero-breathe {
-  from { transform: scale(1.06) translate3d(-0.4%, 0, 0); }
-  to { transform: scale(1.09) translate3d(0.4%, -0.5%, 0); }
-}
-
 @keyframes copy-enter {
   from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: translateY(0); }
@@ -1519,7 +1513,7 @@ a {
 }
 
 @media (max-width: 720px) {
-  .hero-sequence-image { object-position: 58% center; }
+  .hero-image { object-position: 58% center; }
   .hero-vehicle-3d::before { background: linear-gradient(180deg, rgba(5,6,7,0.12), rgba(5,6,7,0.92)); }
   .dust, .hero-speed-lines { display: none; }
   .achievement-gallery { grid-template-columns: 1fr; }
@@ -1571,15 +1565,6 @@ a {
   filter: blur(3px);
   pointer-events: none;
   animation: light-sweep 7s ease-in-out infinite;
-}
-
-.hero-sequence-image.is-changing {
-  opacity: 0.72;
-  filter: contrast(1.08) saturate(1.1) brightness(0.82);
-}
-
-.hero-sequence-image.is-changed {
-  animation: frame-arrive 420ms cubic-bezier(.2,.8,.2,1);
 }
 
 .frame-card,
@@ -1672,11 +1657,6 @@ a {
   0%, 22% { transform: translateX(-20%) rotate(12deg); opacity: 0; }
   38% { opacity: 1; }
   62%, 100% { transform: translateX(520%) rotate(12deg); opacity: 0; }
-}
-
-@keyframes frame-arrive {
-  0% { opacity: 0.58; transform: scale(1.09) translateX(1.2%); }
-  100% { opacity: 1; transform: scale(1.06) translateX(0); }
 }
 
 /* Premium editorial motion */

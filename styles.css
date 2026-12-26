@@ -7,3 +7,80 @@
 @media(max-width:600px){.hero-copy h1{font-size:4.1rem}.hero-copy{bottom:155px}.hero-copy>p:not(.eyebrow){max-width:310px}.hero-cta{width:200px}.scene-media{height:360px}.scene-copy h2{font-size:4.2rem}.about h2,.team header h2{font-size:4.2rem}.contact h2{font-size:4.8rem}footer{grid-template-columns:1fr}footer nav{flex-wrap:wrap}.back-top{justify-self:start}}
 @media(pointer:fine){body,a,button{cursor:none}}@media(pointer:coarse){.cursor,.cursor-dot{display:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.loader{display:none}}
+
+:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+body.menu-open{overflow:hidden}
+.hero-video{opacity:0;transition:opacity .6s ease}
+.hero-video.loaded{opacity:1}
+.about-intro{max-width:680px;margin:-52px 0 56px;color:#bdc3c8;font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.75}
+.hero-cta,.outline-link,.contact-actions a,.menu-button,.sound-toggle{min-height:48px}
+
+@media(max-width:900px){
+  .hero-video,.speed-readout{display:none}
+  .hero{min-height:560px;height:100svh}
+  .hero-copy{bottom:165px}
+  .hero-copy h1{font-size:clamp(3.35rem,10vw,4.8rem)}
+  .hero-copy>p:not(.eyebrow){max-width:30rem}
+  .hero-teams{bottom:18px}
+  .scene-media{height:clamp(280px,54vw,420px)}
+  .scene-copy{min-height:0;padding:64px 7vw}
+  .scene-copy h2{font-size:clamp(3.6rem,9vw,5rem)}
+  .about-intro{margin:-28px 0 42px}
+  .about-grid div{padding:24px 18px}
+  .team-grid article{min-height:180px;padding:24px 18px}
+  .team-grid strong{margin:38px 0 8px}
+  .contact{min-height:0}
+}
+
+@media(max-width:600px){
+  .topbar{padding:12px 16px}
+  .brand-mark{width:42px;height:42px}
+  .sound-toggle{width:46px;justify-content:center;padding:0}
+  .menu-button{height:46px}
+  .hero{min-height:580px}
+  .hero-index{font-size:.52rem}
+  .hero-copy{bottom:152px}
+  .hero-copy h1{font-size:clamp(3.1rem,11.4vw,4.1rem);line-height:.82}
+  .hero-copy>p:not(.eyebrow){max-width:280px;font-size:.9rem}
+  .hero-cta{width:min(220px,100%);height:54px}
+  .hero-teams a{height:60px;padding:10px}
+  .hero-teams strong{font-size:1.15rem}
+  .scene-media{height:clamp(260px,78vw,360px)}
+  .scene-copy{padding:56px 18px}
+  .scene-copy h2{font-size:clamp(3.25rem,12vw,4.2rem)}
+  .outline-link{height:56px}
+  .about{padding:62px 18px}
+  .about h2,.team header h2{font-size:clamp(3.3rem,12vw,4.2rem)}
+  .about h2{margin-bottom:44px}
+  .about-intro{margin:-22px 0 34px;font-size:.96rem}
+  .about-grid div{min-height:112px}
+  .about-grid strong{font-size:3.4rem}
+  .team{padding:62px 18px}
+  .team-grid article{min-height:160px;padding:22px 12px}
+  .team-grid strong{margin:30px 0 6px;font-size:2.8rem}
+  .contact{padding:62px 18px}
+  .contact h2{font-size:clamp(3.6rem,13.4vw,4.8rem);line-height:.8}
+  .contact-actions a{height:56px}
+  footer{gap:26px;padding:36px 18px}
+  footer nav{gap:16px}
+  .menu{padding:20px 24px}
+  .menu nav a{font-size:clamp(2.4rem,11vw,3.8rem)}
+}
+
+@media(max-width:380px){
+  .hero-copy{left:16px;right:16px}
+  .hero-copy h1{font-size:3rem}
+  .hero-copy>p:not(.eyebrow){max-width:250px}
+  .hero-teams{left:16px;right:16px}
+  .hero-teams a{padding:8px}
+  .hero-teams strong{font-size:1.05rem}
+  .menu-button{width:64px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .hero-video{display:none}
+  .reveal{opacity:1;transform:none}
+}
+.menu-button .menu-icon{display:inline-flex;width:14px;margin-left:7px;flex-direction:column;justify-content:center;gap:3px;vertical-align:middle}
+.menu-button .menu-icon i{display:block;width:14px;height:1px;margin:0;background:white}
+.menu-button .menu-icon i:nth-child(2){width:9px;align-self:flex-end}

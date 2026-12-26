@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SAE GCT — Screwtenizers BAJA</title>
   <meta name="description" content="Screwtenizers BAJA Team at Government College of Technology, Coimbatore — BAJA SAE overview, vehicle systems, and sponsorship.">
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script type="module" src="app.js?v=2"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cinematic.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="cinematic.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -107,63 +109,18 @@
   </header>
 
   <main id="main-content">
-    <!-- 1. Cinematic Hero (Continuous Auto-Running JPG Sequence, No Pause Option) -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-media-shell">
-        <div class="hero-stage is-sequence" id="hero-stage">
-          <div class="hero-vehicle-3d" id="hero-vehicle-3d">
-            <img
-              id="hero-sequence-image"
-              class="hero-sequence-image"
-              src="watermark-removed-Exploded_view_of_off-road_buggy_ad971134_2K_upscaled-jpg-frames/ezgif-frame-001.jpg?v=2"
-              alt="Animated exploded-view sequence of the Screwtenizers BAJA vehicle"
-              width="1920"
-              height="1080"
-            >
-            <span class="dust dust-one" aria-hidden="true"></span>
-            <span class="dust dust-two" aria-hidden="true"></span>
-            <span class="dust dust-three" aria-hidden="true"></span>
-          </div>
-
-          <div class="hero-vignette" aria-hidden="true"></div>
-          <div class="hero-grid-overlay" aria-hidden="true"></div>
-          <div class="hero-speed-lines" aria-hidden="true"></div>
-          <div class="hero-light-sweep" aria-hidden="true"></div>
-        </div>
-
-        <div class="container hero-content hero-content-clean">
-          <div class="hero-copy">
-            <p class="mono-label hero-kicker">
-              <span class="accent-dot" aria-hidden="true"></span>
-              SCREWTENIZERS · GCT MOTORSPORTS
-            </p>
-            <h1 id="hero-title" class="hero-title">
-              <span class="hero-title-brand">SAE GCT</span>
-              <span class="hero-title-sep" aria-hidden="true">/</span>
-              <span class="hero-title-sub">BAJA</span>
-            </h1>
-            <p class="hero-lead">
-              Built to endure. Engineered to accelerate. Explore the real Screwtenizers BAJA machine behind GCT Motorsports.
-            </p>
-            <div class="hero-actions">
-              <a class="btn-primary" href="#systems">
-                <span>Explore systems</span>
-                <span class="btn-arrow" aria-hidden="true">-&gt;</span>
-              </a>
-              <a class="btn-secondary" href="#about-us">About Us</a>
-              <a class="btn-secondary" href="#sponsors">Sponsors</a>
-            </div>
-          </div>
-        </div>
+    <!-- 1. Cinematic Hero -->
+    <section class="hero cinematic-hero" aria-labelledby="hero-title">
+      <div class="cinematic-visual" aria-hidden="true"><img src="assets/baja-buggy.png" alt="" fetchpriority="high"></div>
+      <div class="cinematic-shade" aria-hidden="true"></div>
+      <div class="hero-content cinematic-content">
+        <p class="cinematic-eyebrow"><span></span> GCT MOTORSPORTS / COIMBATORE</p>
+        <h1 id="hero-title" class="cinematic-title"><span>SAE GCT</span><span>BAJA<span class="title-period">.</span></span></h1>
+        <p class="cinematic-lead">Screwtenizers BAJA Team · Government College of Technology, Coimbatore.</p>
+        <div class="cinematic-actions"><a class="cinematic-button" href="#overview">Explore the vehicle <b aria-hidden="true">↗</b></a><a class="cinematic-text-link" href="#about-us">Meet the team <b aria-hidden="true">→</b></a></div>
       </div>
+      <div class="hero-bottom"><a href="#overview" class="scroll-cue"><span aria-hidden="true">↓</span> SCROLL TO EXPLORE</a><span class="hero-coordinate">01 / VEHICLE STUDY</span></div>
     </section>
-
-    <div class="kinetic-strip" aria-label="Team highlights">
-      <div class="kinetic-track">
-        <span>305 CC VANGUARD</span><i></i><span>ALL-TERRAIN</span><i></i><span>GCT MOTORSPORTS</span><i></i><span>SCREWTENIZERS M15</span><i></i>
-        <span>305 CC VANGUARD</span><i></i><span>ALL-TERRAIN</span><i></i><span>GCT MOTORSPORTS</span><i></i><span>SCREWTENIZERS M15</span><i></i>
-      </div>
-    </div>
 
     <!-- 2. Concise BAJA Overview -->
     <section class="section overview-section" id="overview" aria-labelledby="overview-heading">
@@ -226,24 +183,10 @@
 
         <div class="about-baja-grid">
           <div class="about-baja-copy">
-            <p>
-              BAJA Design series is an intercollegiate design competition held across India and in other countries like the United States, Brazil South Korea, and South Africa. In India, Baja is an initiative by SAEINDIA with Mahindra as Title Sponsor held in Pithampur, Madhya Pradesh, and Ropar, Punjab.
-            </p>
-            <p>
-              The BAJA SAE Intends the students to design, fabricate and validate a single-seater four-wheeled off-road vehicle to take part in a series of events spread over the course of 3 days that test the vehicle for sound engineering practices that have gone into it. The agility of the vehicle in terms of grade-ability, speed, acceleration, and maneuverability characteristics, and finally its ability to endure the back-breaking durability test. It's an engineering design challenge event where more than 400 teams from all over India showcase their designing, manufacturing, and marketing skills.
-            </p>
-            <p>
-              SAE International organizes Baja events in the United States uniting students from various Universities across the globe. The event takes place in three locations Rochester, California, and Tennessee. Every year around ten teams from India make it to the BAJA SAE International.
-            </p>
+            <p>BAJA SAE challenges students to design, fabricate and validate a single-seater off-road vehicle. Events test acceleration, maneuverability, gradeability and endurance.</p>
           </div>
 
-          <aside class="about-baja-facts" aria-label="BAJA competition summary">
-            <div class="panel-top">
-              <h3 class="panel-title">Competition profile</h3>
-              <span class="mono-label">BAJA SAE</span>
-            </div>
-
-            <dl class="trait-list">
+          <details class="about-baja-facts compact-details"><summary>Competition details</summary><dl class="trait-list">
               <div class="trait-item">
                 <dt class="mono-label">INDIA SERIES</dt>
                 <dd>SAEINDIA initiative with Mahindra as Title Sponsor</dd>
@@ -264,8 +207,7 @@
                 <dt class="mono-label">PARTICIPATION</dt>
                 <dd>More than 400 teams across India; around ten Indian teams qualify for BAJA SAE International each year</dd>
               </div>
-            </dl>
-          </aside>
+            </dl></details>
         </div>
       </div>
     </section>
@@ -280,25 +222,10 @@
 
         <div class="about-us-grid">
           <div class="about-baja-copy">
-            <p>
-              Screwtenizers BAJA Team is based at Government College of Technology, Coimbatore, one of the oldest and premier engineering institutes of the country having a large contribution to the engineering society with a wide Alumni network. The team comprises 30 young, optimistic, and hard-working students from various engineering streams working towards one common goal.
-            </p>
-            <p>
-              The team is split up into six groups each for Chassis, Transmission, Suspension, Brakes, Steering, and Electrical. Every subsystem works in a coordinative manner with each other to design and fabricate the most durable and dynamically endurable buggy.
-            </p>
-            <p>
-              The history of GCT's Baja Team goes back to 2012, which was the very first designed vehicle of the college. The team came up with a new name 'Screwtenizers' in 2017 after a long gap of 5 years. The season 2017-18 was a very successful one as we grabbed the overall championship in our very first year of participation. We participated in SAE Baja international event in 2020. We were among the top 10 teams in the static events. But unfortunately, due to the pandemic the dynamics event was cancelled. Now we are planning to upgrade our vehicle to all-wheel drive. The designing and validation phase is successfully completed this year.
-            </p>
+            <p>Based at Government College of Technology, Coimbatore, Screwtenizers brings together 30 students across chassis, transmission, suspension, brakes, steering and electrical teams.</p>
           </div>
 
-          <aside class="about-us-aside">
-            <div class="about-baja-facts">
-              <div class="panel-top">
-                <h3 class="panel-title">Team profile</h3>
-                <span class="mono-label">GCT MOTORSPORTS</span>
-              </div>
-
-              <dl class="trait-list">
+          <aside class="about-us-aside"><details class="about-baja-facts compact-details"><summary>Team details</summary><dl class="trait-list">
                 <div class="trait-item">
                   <dt class="mono-label">TEAM</dt>
                   <dd>Screwtenizers BAJA Team</dd>
@@ -319,24 +246,21 @@
                   <dt class="mono-label">UPGRADE</dt>
                   <dd>All-wheel drive upgrade (designing and validation phase completed)</dd>
                 </div>
-              </dl>
-            </div>
-
-            <div class="competing-panel" id="teams-competing" aria-labelledby="teams-competing-heading">
-              <div class="panel-top">
-                <h3 id="teams-competing-heading" class="panel-title">Teams competing</h3>
-                <span class="mono-label">ALL-TERRAIN CHALLENGE</span>
-              </div>
-              <p>
-                A vast range of Engineering students from all colleges across the country compete with each other, discovering and facing new challenges.
-              </p>
-              <p>
-                These teams comprise young curious engineers and automobile enthusiasts who work together throughout the year, designing and manufacturing all-terrain vehicle.
-              </p>
-            </div>
-          </aside>
+              </dl></details></aside>
         </div>
 
+<section class="journey" aria-labelledby="journey-title">
+  <div class="journey-sticky">
+    <div class="journey-heading"><p class="cinematic-eyebrow"><span></span> TEAM HISTORY</p><h3 id="journey-title">The racing journey</h3></div>
+    <div class="journey-window"><div class="journey-track">
+      <article><span>01 / 04</span><strong>2012</strong><p>GCT’s first BAJA vehicle was designed.</p></article>
+      <article><span>02 / 04</span><strong>2017</strong><p>The team adopted the Screwtenizers name.</p></article>
+      <article><span>03 / 04</span><strong>2018</strong><p>Overall championship in the 2017–18 season.</p></article>
+      <article><span>04 / 04</span><strong>2020</strong><p>Top ten in static events at SAE BAJA International.</p></article>
+    </div></div>
+    <div class="journey-controls"><button type="button" data-journey-prev aria-label="Previous milestone">←</button><span aria-live="polite">01 / 04</span><button type="button" data-journey-next aria-label="Next milestone">→</button></div>
+  </div>
+</section>
         <div class="achievements-panel" aria-labelledby="achievements-heading">
           <div class="panel-top">
             <h3 id="achievements-heading" class="panel-title">Team achievements</h3>
@@ -376,23 +300,6 @@
               <span class="achievement-year mono-label" role="cell">2026</span>
               <span role="cell"><strong>Acceleration 2nd</strong> at SAE Southern Section</span>
             </div>
-          </div>
-
-          <div class="achievement-gallery" aria-label="Screwtenizers BAJA vehicle photos">
-            <figure class="achievement-photo frame-card">
-              <img src="assets/achievements-2018.jpeg" alt="Screwtenizers M15 BAJA vehicle in front of the team" width="1200" loading="lazy">
-              <figcaption class="frame-caption"><span class="mono-label">M15 / Team vehicle</span><span class="mono-label">01</span></figcaption>
-            </figure>
-
-            <figure class="achievement-photo frame-card">
-              <img src="assets/baja-buggy.png" alt="Screwtenizers BAJA buggy from a close side view" width="1200" loading="lazy">
-              <figcaption class="frame-caption"><span class="mono-label">Competition buggy</span><span class="mono-label">02</span></figcaption>
-            </figure>
-
-            <figure class="achievement-photo frame-card">
-              <img src="assets/terrain-vehicle.png" alt="Screwtenizers BAJA vehicle prepared for the track" width="1200" loading="lazy">
-              <figcaption class="frame-caption"><span class="mono-label">Track preparation</span><span class="mono-label">03</span></figcaption>
-            </figure>
           </div>
         </div>
       </div>
@@ -529,24 +436,8 @@
         </div>
 
         <div class="sponsor-intro">
-          <p>
-            It takes a lot of energy and resources to host the BAJA event and to showcase all of the beauty and adventure the event has to offer. Companies, varying from small-scale to major companies manufacturing consumer products, already support us and the other teams competing with us. These institutions have an inherent interest in BAJA and are investing in the teams, for the development of skilled engineers in the future.
-          </p>
+          <p>Support the team through materials, funding, travel, technical expertise or machining.</p>
         </div>
-
-        <figure class="sponsor-vehicle-banner frame-card">
-          <img
-            src="assets/terrain-vehicle.png"
-            alt="Screwtenizers BAJA vehicle racing across off-road terrain"
-            width="1200"
-            height="800"
-            loading="lazy"
-          >
-          <figcaption class="frame-caption">
-            <span class="mono-label">SCREWTENIZERS / GCT COIMBATORE</span>
-            <span class="mono-label">BAJA OFF-ROAD VEHICLE</span>
-          </figcaption>
-        </figure>
 
         <div class="sponsor-columns">
           <div class="sponsor-panel">
@@ -637,6 +528,10 @@
               <span class="mono-label">STILL 02 / FRONT-RIGHT 3/4</span>
               <span class="mono-label">POWERTRAIN SIDE</span>
             </figcaption>
+          </figure>
+          <figure class="still-card frame-card">
+            <img src="assets/terrain-vehicle.png" alt="Screwtenizers BAJA vehicle on off-road terrain" width="1200" height="800" loading="lazy">
+            <figcaption class="frame-caption"><span class="mono-label">TERRAIN / TRACK</span></figcaption>
           </figure>
         </div>
       </div>

@@ -5,14 +5,7 @@ const FRAME_INTERVAL_MS = 120;
 
 function frameUrl(index) {
   const padded = String(index).padStart(3, "0");
-  return `${FRAME_DIR}/ezgif-frame-${padded}.jpg?v=2`;
-}
-
-function preloadFrames() {
-  for (let i = 1; i <= TOTAL_FRAMES; i += 1) {
-    const img = new Image();
-    img.src = frameUrl(i);
-  }
+  return `${FRAME_DIR}/ezgif-frame-${padded}.jpg`;
 }
 
 /* 1. Mobile Navigation */
@@ -40,55 +33,6 @@ function initNavigation() {
       setOpen(false);
       toggleBtn.focus();
     }
-  });
-}
-
-/* 2. Hero frame sequence */
-function initHeroSequence() {
-  const stage = document.getElementById("hero-stage");
-  const vehicle = document.getElementById("hero-vehicle-3d");
-  const heroImg = document.getElementById("hero-sequence-image");
-  const timecodeEl = document.getElementById("hero-timecode");
-
-  if (!stage || !vehicle || !heroImg) return;
-
-  let currentFrame = 1;
-
-  const renderFrame = (frameNum) => {
-    currentFrame = ((frameNum - 1 + TOTAL_FRAMES) % TOTAL_FRAMES) + 1;
-    heroImg.classList.remove("is-changed");
-    heroImg.classList.add("is-changing");
-
-    const nextImage = new Image();
-    nextImage.onload = () => {
-      heroImg.src = frameUrl(currentFrame);
-      heroImg.classList.remove("is-changing");
-      requestAnimationFrame(() => heroImg.classList.add("is-changed"));
-    };
-    nextImage.src = frameUrl(currentFrame);
-
-    if (timecodeEl) {
-      timecodeEl.textContent = `F${String(currentFrame).padStart(2, "0")}/${TOTAL_FRAMES}`;
-    }
-  };
-
-  renderFrame(1);
-  window.setInterval(() => renderFrame(currentFrame + 1), FRAME_INTERVAL_MS);
-
-  stage.addEventListener("pointermove", (event) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const rect = stage.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    vehicle.style.setProperty("--tilt-x", `${y * -5}deg`);
-    vehicle.style.setProperty("--tilt-y", `${x * 8}deg`);
-    vehicle.style.setProperty("--shift-x", `${x * 18}px`);
-  });
-
-  stage.addEventListener("pointerleave", () => {
-    vehicle.style.setProperty("--tilt-x", "0deg");
-    vehicle.style.setProperty("--tilt-y", "0deg");
-    vehicle.style.setProperty("--shift-x", "0px");
   });
 }
 
@@ -911,11 +855,7 @@ function initCustomCursor() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initRaceLoader();
-  preloadFrames();
   initNavigation();
-  initHeroSequence();
   initAnatomySync();
-  initPageMotion();
-  initCustomCursor();
+  initSequenceInspector();
 });
